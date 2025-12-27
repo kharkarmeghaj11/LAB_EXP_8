@@ -1,0 +1,67 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-theme {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --accent-color: #4CAF50;
+}
+
+body.dark-theme {
+  --bg-color: #1e1e1e;
+  --text-color: #f0f0f0;
+  --accent-color: #ff9800;
+}
+
+header {
+  text-align: center;
+  padding: 1rem;
+  background: var(--accent-color);
+  color: #fff;
+}
+
+header button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--accent-color);
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+header button:hover {
+  transform: scale(1.05);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 2rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.product-card h2 {
+  margin-top: 0;
+  color: var(--accent-color);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}

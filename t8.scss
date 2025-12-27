@@ -1,0 +1,93 @@
+/* =========================
+   Variables & Mixins
+   ========================= */
+$font-stack: 'Segoe UI', sans-serif;
+$spacing: 1rem;
+
+$light-colors: (
+  bg: #ffffff,
+  text: #333333,
+  accent: #4CAF50
+);
+
+$dark-colors: (
+  bg: #1e1e1e,
+  text: #f0f0f0,
+  accent: #ff9800
+);
+
+@mixin theme($colors) {
+  --bg-color: map-get($colors, bg);
+  --text-color: map-get($colors, text);
+  --accent-color: map-get($colors, accent);
+}
+
+/* =========================
+   Base Styles
+   ========================= */
+body {
+  font-family: $font-stack;
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+
+  &.light-theme {
+    @include theme($light-colors);
+  }
+
+  &.dark-theme {
+    @include theme($dark-colors);
+  }
+}
+
+header {
+  text-align: center;
+  padding: $spacing;
+  background: var(--accent-color);
+  color: #fff;
+
+  button {
+    margin-top: $spacing;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--accent-color);
+    font-weight: bold;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* =========================
+   Product Grid & Cards
+   ========================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 2rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: $spacing;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+
+  h2 {
+    margin-top: 0;
+    color: var(--accent-color);
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
